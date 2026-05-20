@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advik - Innovative Technology Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #0052cc;
+            --accent: #00c8ff;
+            --dark: #060b1e;
+            --surface: #0d1530;
+            --light-bg: #f4f7ff;
+            --white: #ffffff;
+            --text: #1a1f3c;
+            --muted: #5a6282;
+            --border: #e3e8f5;
+            --success: #00c896;
+            --error: #ff4d6a;
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            background: #fff;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .logo { font-family: 'Syne', sans-serif; }
+
+        /* ── NAV ── */
+        nav {
+            position: sticky; top: 0; z-index: 1000;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+            transition: box-shadow .3s;
+        }
+        nav.scrolled { box-shadow: 0 4px 30px rgba(0,82,204,.1); }
+
+        .nav-container {
+            max-width: 1200px; margin: 0 auto;
+            padding: 0 2rem; height: 70px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.9rem; font-weight: 800; letter-spacing: -1px;
+            background: var(--gradient);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a {
+            text-decoration: none; color: var(--text);
+            font-weight: 500; font-size: .95rem;
+            position: relative; padding-bottom: 2px;
+            transition: color .3s;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: 0; left: 0;
+            width: 0; height: 2px;
+            background: var(--gradient); border-radius: 2px;
+            transition: width .3s;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-cta {
+            padding: .55rem 1.4rem; border-radius: 50px;
+            background: var(--gradient); color: #fff !important;
+            font-weight: 600; font-size: .9rem;
+            box-shadow: 0 4px 14px rgba(0,82,204,.3);
+            transition: transform .2s, box-shadow .2s !important;
+        }
+        .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,82,204,.4) !important; }
+        .nav-cta::after { display: none !important; }
+
+        .hamburger { display: none; flex-direction: column; cursor: pointer; gap: 5px; }
+        .hamburger span { display: block; width: 24px; height: 2.5px; background: var(--text); border-radius: 2px; transition: .3s; }
+
+        /* ── HERO ── */
+        .hero {
+            background: var(--dark);
+            position: relative; overflow: hidden;
+            padding: 9rem 2rem 8rem;
+            text-align: center;
+        }
+
+        .hero-bg {
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 20% 50%, rgba(0,82,204,.35) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 80% 50%, rgba(0,200,255,.2) 0%, transparent 60%);
+        }
+        .hero-grid {
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .hero-content { position: relative; max-width: 860px; margin: 0 auto; }
+
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: .5rem;
+            background: rgba(0,200,255,.12); color: var(--accent);
+            border: 1px solid rgba(0,200,255,.25);
+            border-radius: 50px; padding: .4rem 1.1rem;
+            font-size: .82rem; font-weight: 600; letter-spacing: .05em;
+            text-transform: uppercase; margin-bottom: 1.8rem;
+            animation: fadeUp .6s ease both;
+        }
+        .hero-badge span { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800;
+            color: #fff; line-height: 1.12; letter-spacing: -1.5px;
+            margin-bottom: 1.4rem;
+            animation: fadeUp .7s ease .1s both;
+        }
+        .hero h1 em {
+            font-style: normal;
+            background: var(--gradient);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.15rem; color: rgba(255,255,255,.65);
+            max-width: 580px; margin: 0 auto 2.5rem; line-height: 1.75;
+            animation: fadeUp .7s ease .2s both;
+        }
+
+        .hero-buttons {
+            display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+            animation: fadeUp .7s ease .3s both;
+        }
+
+        .btn {
+            padding: .85rem 2.2rem; border-radius: 50px;
+            font-family: 'DM Sans', sans-serif; font-size: .95rem; font-weight: 600;
+            cursor: pointer; border: none; text-decoration: none;
+            display: inline-flex; align-items: center; gap: .5rem;
+            transition: all .25s;
+        }
+        .btn-primary { background: var(--gradient); color: #fff; box-shadow: 0 6px 20px rgba(0,82,204,.35); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,82,204,.45); }
+        .btn-outline { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.3); }
+        .btn-outline:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.6); }
+        .btn-white { background: #fff; color: var(--primary); box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+        .btn-white:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,.18); }
+
+        @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+        /* Stats bar */
+        .stats-bar {
+            background: rgba(255,255,255,.05);
+            border-top: 1px solid rgba(255,255,255,.08);
+            padding: 2rem;
+        }
+        .stats-inner {
+            max-width: 900px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(4,1fr);
+            gap: 1rem; text-align: center;
+        }
+        .stat-value { font-family: 'Syne',sans-serif; font-size: 1.8rem; font-weight: 800; color: #fff; }
+        .stat-label { font-size: .8rem; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .06em; }
+        .stat-divider { width: 1px; background: rgba(255,255,255,.1); align-self: stretch; }
+
+        /* ── SECTION COMMONS ── */
+        section { padding: 6rem 2rem; }
+        .section-tag {
+            display: inline-block; font-size: .75rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: .1em;
+            color: var(--primary); margin-bottom: .75rem;
+        }
+        .section-title { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; margin-bottom: 1rem; letter-spacing: -.5px; }
+        .section-sub { color: var(--muted); max-width: 520px; line-height: 1.75; margin-bottom: 3rem; }
+        .centered { text-align: center; }
+        .centered .section-sub { margin-left: auto; margin-right: auto; }
+
+        /* ── FEATURES ── */
+        .features { background: #fff; }
+        .features-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.5rem; max-width: 1200px; margin: 0 auto;
+        }
+        .feature-card {
+            padding: 2rem; border-radius: 16px;
+            border: 1px solid var(--border);
+            background: #fff;
+            transition: all .3s; cursor: default;
+        }
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(0,82,204,.1);
+            border-color: rgba(0,82,204,.3);
+        }
+        .feature-icon {
+            width: 52px; height: 52px; border-radius: 14px;
+            background: linear-gradient(135deg, rgba(0,82,204,.1), rgba(0,200,255,.1));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem; color: var(--primary);
+            margin-bottom: 1.25rem;
+        }
+        .feature-card h3 { font-size: 1.1rem; margin-bottom: .6rem; }
+        .feature-card p { color: var(--muted); font-size: .9rem; line-height: 1.7; }
+
+        /* ── SERVICES ── */
+        .services { background: var(--light-bg); }
+        .services-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.5rem; max-width: 1200px; margin: 0 auto;
+        }
+        .service-card {
+            background: #fff; border-radius: 16px; padding: 2rem;
+            border: 1px solid var(--border);
+            display: flex; gap: 1.25rem; align-items: flex-start;
+            transition: all .3s;
+        }
+        .service-card:hover { box-shadow: 0 16px 40px rgba(0,82,204,.1); transform: translateY(-4px); }
+        .service-num {
+            flex-shrink: 0; width: 44px; height: 44px;
+            background: var(--gradient); color: #fff;
+            border-radius: 12px; font-family: 'Syne',sans-serif;
+            font-weight: 800; font-size: .9rem;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .service-card h4 { font-size: 1.05rem; margin-bottom: .5rem; }
+        .service-card p { color: var(--muted); font-size: .88rem; line-height: 1.7; }
+
+        /* ── ABOUT ── */
+        .about { background: #fff; }
+        .about-container {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 5rem; align-items: center;
+        }
+        .about-visual {
+            position: relative; height: 440px; border-radius: 24px;
+            background: var(--dark); overflow: hidden;
+        }
+        .about-visual-bg {
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse at 30% 50%, rgba(0,82,204,.5), transparent 60%),
+                        radial-gradient(ellipse at 80% 80%, rgba(0,200,255,.3), transparent 50%);
+        }
+        .about-visual-icon {
+            position: absolute; inset: 0;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 6rem; color: rgba(255,255,255,.15);
+        }
+        .about-chips {
+            position: absolute; bottom: 2rem; left: 2rem; right: 2rem;
+            display: flex; gap: .75rem; flex-wrap: wrap;
+        }
+        .chip {
+            background: rgba(255,255,255,.1); color: rgba(255,255,255,.8);
+            border: 1px solid rgba(255,255,255,.15);
+            padding: .35rem .9rem; border-radius: 50px;
+            font-size: .78rem; font-weight: 500;
+            backdrop-filter: blur(8px);
+        }
+        .about-content h2 { font-size: 2.2rem; margin-bottom: 1.25rem; letter-spacing: -.5px; }
+        .about-content p { color: var(--muted); line-height: 1.8; margin-bottom: 1.25rem; }
+        .about-list { list-style: none; margin-bottom: 2rem; }
+        .about-list li {
+            display: flex; align-items: center; gap: .75rem;
+            color: var(--text); font-size: .95rem; margin-bottom: .75rem;
+        }
+        .about-list li i { color: var(--success); font-size: .9rem; }
+
+        /* TEAM */
+.team {
+    background: var(--light-bg);
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px,1fr));
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.team-card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: all .3s;
+    box-shadow: 0 4px 16px rgba(0,0,0,.05);
+}
+
+.team-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,82,204,.12);
+}
+
+.team-banner {
+    height: 180px;
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.team-banner .bg-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse at 50% 100%,
+        rgba(0,82,204,.6),
+        transparent 70%
+    );
+}
+
+.team-avatar {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid rgba(255,255,255,.3);
+    background: rgba(255,255,255,.1);
+}
+
+.team-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.team-info {
+    padding: 1.75rem;
+}
+
+.team-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: .25rem;
+}
+
+.team-role {
+    color: var(--primary);
+    font-size: .85rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.team-info p {
+    color: var(--muted);
+    font-size: .88rem;
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+}
+
+.socials {
+    display: flex;
+    gap: .6rem;
+}
+
+.socials a {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--light-bg);
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .85rem;
+    text-decoration: none;
+    transition: all .2s;
+}
+
+.socials a:hover {
+    background: var(--primary);
+    color: #fff;
+}
+        /* ── TESTIMONIALS ── */
+        .testimonials { background: #fff; }
+        .test-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+            gap: 1.5rem; max-width: 1200px; margin: 0 auto;
+        }
+        .test-card {
+            background: var(--light-bg); border-radius: 16px; padding: 2rem;
+            border: 1px solid var(--border); transition: all .3s;
+        }
+        .test-card:hover { box-shadow: 0 12px 35px rgba(0,82,204,.1); transform: translateY(-4px); }
+        .test-stars { color: #fbbf24; font-size: .9rem; margin-bottom: 1rem; letter-spacing: .1em; }
+        .test-quote { font-size: 2rem; color: var(--primary); opacity: .25; line-height: 1; margin-bottom: .5rem; }
+        .test-card p { color: var(--text); font-size: .92rem; line-height: 1.75; margin-bottom: 1.5rem; font-style: italic; }
+        .test-author { display: flex; align-items: center; gap: .75rem; }
+        .test-avatar {
+            width: 40px; height: 40px; border-radius: 50%;
+            background: var(--gradient); color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Syne',sans-serif; font-weight: 700; font-size: .95rem;
+        }
+        .test-name { font-weight: 600; font-size: .9rem; }
+        .test-title { color: var(--muted); font-size: .78rem; }
+
+        /* ── CONTACT ── */
+        .contact { background: var(--dark); color: #fff; padding: 6rem 2rem; position: relative; overflow: hidden; }
+        .contact-bg {
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse 70% 60% at 0% 50%, rgba(0,82,204,.3), transparent),
+                        radial-gradient(ellipse 50% 40% at 100% 60%, rgba(0,200,255,.15), transparent);
+        }
+        .contact-inner { position: relative; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.1fr; gap: 5rem; align-items: start; }
+        .contact-info h2 { font-size: 2.2rem; font-weight: 800; letter-spacing: -.5px; margin-bottom: 1rem; }
+        .contact-info p { color: rgba(255,255,255,.6); line-height: 1.8; margin-bottom: 2rem; }
+        .contact-details { display: flex; flex-direction: column; gap: 1rem; }
+        .contact-item {
+            display: flex; align-items: center; gap: 1rem;
+            background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+            border-radius: 12px; padding: 1rem 1.25rem;
+        }
+        .contact-item-icon {
+            width: 40px; height: 40px; border-radius: 10px;
+            background: rgba(0,200,255,.15); color: var(--accent);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; flex-shrink: 0;
+        }
+        .contact-item-text span { display: block; }
+        .contact-item-text .ci-label { font-size: .72rem; color: rgba(255,255,255,.4); text-transform: uppercase; letter-spacing: .07em; }
+        .contact-item-text .ci-value { font-size: .95rem; color: rgba(255,255,255,.85); font-weight: 500; }
+
+        /* Form */
+        .contact-form {
+            background: rgba(255,255,255,.04);
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 20px; padding: 2.5rem;
+            backdrop-filter: blur(12px);
+        }
+        .form-title { font-size: 1.3rem; font-weight: 700; margin-bottom: .4rem; }
+        .form-sub { color: rgba(255,255,255,.45); font-size: .88rem; margin-bottom: 2rem; }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group label {
+            display: block; font-size: .8rem; font-weight: 600;
+            color: rgba(255,255,255,.6); text-transform: uppercase;
+            letter-spacing: .06em; margin-bottom: .5rem;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 10px; padding: .85rem 1rem;
+            color: #fff; font-family: 'DM Sans', sans-serif; font-size: .95rem;
+            outline: none; transition: border .2s, background .2s;
+            appearance: none;
+        }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder { color: rgba(255,255,255,.25); }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--accent);
+            background: rgba(0,200,255,.05);
+            box-shadow: 0 0 0 3px rgba(0,200,255,.1);
+        }
+        .form-group textarea { resize: vertical; min-height: 110px; }
+        .form-group select option { background: #1a2540; color: #fff; }
+
+        /* field validation states */
+        .form-group.error input,
+        .form-group.error textarea,
+        .form-group.error select { border-color: var(--error) !important; }
+        .form-group .field-error {
+            display: none; color: var(--error);
+            font-size: .75rem; margin-top: .35rem;
+        }
+        .form-group.error .field-error { display: block; }
+
+        .submit-btn {
+            width: 100%; padding: 1rem;
+            background: var(--gradient); color: #fff;
+            border: none; border-radius: 12px;
+            font-family: 'Syne',sans-serif; font-size: 1rem; font-weight: 700;
+            cursor: pointer; transition: all .3s;
+            display: flex; align-items: center; justify-content: center; gap: .6rem;
+            position: relative; overflow: hidden;
+        }
+        .submit-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,82,204,.4); }
+        .submit-btn:disabled { opacity: .65; cursor: not-allowed; transform: none; }
+
+        /* Spinner */
+        .spinner {
+            width: 18px; height: 18px;
+            border: 2px solid rgba(255,255,255,.4);
+            border-top-color: #fff; border-radius: 50%;
+            animation: spin .6s linear infinite; display: none;
+        }
+        @keyframes spin { to{transform:rotate(360deg)} }
+
+        /* Toast notification */
+        .toast {
+            position: fixed; bottom: 2rem; right: 2rem; z-index: 9999;
+            padding: 1rem 1.5rem; border-radius: 14px;
+            display: flex; align-items: center; gap: .75rem;
+            font-family: 'DM Sans', sans-serif; font-size: .95rem; font-weight: 500;
+            box-shadow: 0 12px 40px rgba(0,0,0,.2);
+            transform: translateY(100px); opacity: 0;
+            transition: all .4s cubic-bezier(.34,1.56,.64,1);
+            max-width: 380px;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast.success { background: #0a2e22; color: #00e5a0; border: 1px solid rgba(0,200,150,.25); }
+        .toast.error { background: #2e0a14; color: #ff6b82; border: 1px solid rgba(255,77,106,.25); }
+        .toast-icon { font-size: 1.2rem; }
+
+        /* ── CTA BANNER ── */
+        .cta-banner {
+            background: var(--gradient); padding: 5rem 2rem; text-align: center;
+        }
+        .cta-banner h2 { font-size: 2.2rem; color: #fff; margin-bottom: .75rem; }
+        .cta-banner p { color: rgba(255,255,255,.8); font-size: 1.05rem; margin-bottom: 2rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+
+        /* ── FOOTER ── */
+        footer { background: #04091a; color: #fff; padding: 4rem 2rem 1.5rem; }
+        .footer-grid {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 3rem; margin-bottom: 3rem;
+        }
+        .footer-brand p { color: rgba(255,255,255,.45); font-size: .88rem; line-height: 1.75; margin-top: 1rem; max-width: 260px; }
+        .footer-socials { display: flex; gap: .6rem; margin-top: 1.5rem; }
+        .footer-socials a {
+            width: 34px; height: 34px; border-radius: 8px;
+            background: rgba(255,255,255,.07); color: rgba(255,255,255,.5);
+            display: flex; align-items: center; justify-content: center;
+            font-size: .85rem; text-decoration: none; transition: all .2s;
+        }
+        .footer-socials a:hover { background: var(--primary); color: #fff; }
+        .footer-col h5 { font-family: 'Syne',sans-serif; font-size: .9rem; font-weight: 700; color: rgba(255,255,255,.8); margin-bottom: 1.25rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: .7rem; }
+        .footer-col ul li a { color: rgba(255,255,255,.45); text-decoration: none; font-size: .88rem; transition: color .2s; }
+        .footer-col ul li a:hover { color: var(--accent); }
+        .footer-contact-item { display: flex; align-items: flex-start; gap: .6rem; margin-bottom: .85rem; }
+        .footer-contact-item i { color: var(--accent); font-size: .85rem; margin-top: .15rem; flex-shrink: 0; }
+        .footer-contact-item span { color: rgba(255,255,255,.45); font-size: .85rem; line-height: 1.5; }
+        .footer-bottom {
+            max-width: 1200px; margin: 0 auto;
+            border-top: 1px solid rgba(255,255,255,.07);
+            padding-top: 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: .5rem;
+        }
+        .footer-bottom p { color: rgba(255,255,255,.3); font-size: .82rem; }
+
+        /* ── SCROLL REVEAL ── */
+        .reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* ── RESPONSIVE ── */
+        @media(max-width:900px){
+            .about-container, .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .stats-inner { grid-template-columns: 1fr 1fr; }
+            .stat-divider { display: none; }
+        }
+        @media(max-width:640px){
+            nav .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: #fff; padding: 1.5rem 2rem; box-shadow: 0 10px 30px rgba(0,0,0,.1); z-index: 999; gap: 1rem; }
+            nav .nav-links.open { display: flex; }
+            .hamburger { display: flex; }
+            .hero { padding: 6rem 1.5rem 5rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .footer-bottom { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+    <div class="nav-container">
+        <div class="logo">Advik</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+        <div class="hero-badge"><span></span> Trusted Technology Partner</div>
+        <p><h1>Powering Modern Business with Smart Technology</h1></p>
+        <p>From cloud infrastructure to custom development — Advik delivers end-to-end technology solutions that scale with your ambitions.</p>
+        <div class="hero-buttons">
+            <a href="#contact" class="btn btn-primary"><i class="fas fa-rocket"></i> Get Started</a>
+            <a href="#services" class="btn btn-outline"><i class="fas fa-compass"></i> Explore Services</a>
+        </div>
+    </div>
+    <div class="stats-bar">
+        <div class="stats-inner">
+            <div>
+                <div class="stat-value">200+</div>
+                <div class="stat-label">Clients Served</div>
+            </div>
+            <div>
+                <div class="stat-value">99.9%</div>
+                <div class="stat-label">Uptime SLA</div>
+            </div>
+            <div>
+                <div class="stat-value">50+</div>
+                <div class="stat-label">Tech Experts</div>
+            </div>
+            <div>
+                <div class="stat-value">5★</div>
+                <div class="stat-label">Avg. Rating</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+    <div style="max-width:1200px;margin:0 auto">
+        <div class="centered reveal">
+            <div class="section-tag">Why Advik</div>
+            <h2 class="section-title">Built for Modern Teams</h2>
+            <p class="section-sub">Everything you need to move fast, stay secure, and grow without limits — all in one partner.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                <h3>Lightning Fast</h3>
+                <p>Blazing-fast performance powered by optimized infrastructure and a cutting-edge technology stack.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Secure & Reliable</h3>
+                <p>Enterprise-grade security with 99.99% uptime guarantee. Your data is protected, always.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                <h3>24/7 Support</h3>
+                <p>A dedicated support team standing by around the clock to keep your operations running smoothly.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fas fa-plug"></i></div>
+                <h3>Easy Integration</h3>
+                <p>Seamlessly connects with your existing tools. Setup takes minutes, not weeks.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Infinitely Scalable</h3>
+                <p>Our platform grows with your business — from startup to enterprise, without friction.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fas fa-globe"></i></div>
+                <h3>Global Reach</h3>
+                <p>Serve customers worldwide through our distributed network and multi-region infrastructure.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+    <div style="max-width:1200px;margin:0 auto">
+        <div class="centered reveal">
+            <div class="section-tag">What We Do</div>
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-sub">A comprehensive suite of technology services designed to accelerate your digital journey.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <div class="service-num">01</div>
+                <div>
+                    <h4>Cloud Solutions</h4>
+                    <p>Comprehensive cloud infrastructure services for enterprises. Migrate, manage, and optimize your environment with expert guidance.</p>
+                </div>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-num">02</div>
+                <div>
+                    <h4>Custom Development</h4>
+                    <p>Bespoke software solutions tailored to your exact requirements. From concept to deployment — we handle it all.</p>
+                </div>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-num">03</div>
+                <div>
+                    <h4>Data Analytics</h4>
+                    <p>Transform raw data into actionable insights. Advanced BI solutions to drive confident business decisions.</p>
+                </div>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-num">04</div>
+                <div>
+                    <h4>Security & Compliance</h4>
+                    <p>Enterprise-grade security with full compliance across industry standards and regulations.</p>
+                </div>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-num">05</div>
+                <div>
+                    <h4>Strategic Consulting</h4>
+                    <p>Expert guidance from seasoned professionals for digital transformation strategy and execution.</p>
+                </div>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-num">06</div>
+                <div>
+                    <h4>Maintenance & Support</h4>
+                    <p>Proactive monitoring to keep your systems running at peak performance with minimal downtime.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <div class="about-container">
+        <div class="about-visual reveal">
+            <div class="about-visual-bg"></div>
+            <div class="about-visual-icon"><i class="fas fa-laptop-code"></i></div>
+            <div class="about-chips">
+                <span class="chip">Founded in Coimbatore</span>
+                <span class="chip">5+ Years Experience</span>
+                <span class="chip">10+ Projects</span>
+                <span class="chip">Global Delivery</span>
+            </div>
+        </div>
+        <div class="about-content reveal">
+            <div class="section-tag">Our Story</div>
+            <h2>Built by Builders,<br>for Builders</h2>
+            <p>Advik is a leading technology solutions provider founded by visionary entrepreneurs <strong>ADHITHYA</strong> and <strong>Vikas</strong>. What started as a bold idea has grown into a trusted partner for digital transformation across industries.</p>
+            <p>We believe technology should solve real problems. Our team is committed to helping clients achieve their goals through cutting-edge solutions and relentless service excellence.</p>
+            <ul class="about-list">
+                <li><i class="fas fa-check-circle"></i> End-to-end digital transformation</li>
+                <li><i class="fas fa-check-circle"></i> Transparent, agile delivery process</li>
+                <li><i class="fas fa-check-circle"></i> Long-term partnership mindset</li>
+                <li><i class="fas fa-check-circle"></i> Coimbatore-based, globally delivered</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary">Work With Us</a>
+        </div>
+    </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+    <div style="max-width:1200px;margin:0 auto">
+
+        <div class="centered reveal">
+            <div class="section-tag">Leadership</div>
+
+            <h2 class="section-title">Meet Our Founders</h2>
+
+            <p class="section-sub">
+                Two builders with a shared vision — to make world-class
+                technology accessible to every business.
+            </p>
+        </div>
+
+        <div class="team-grid">
+
+            <!-- Founder 1 -->
+            <div class="team-card reveal">
+
+                <div class="team-banner">
+                    <div class="bg-glow"></div>
+
+                    <div class="team-avatar">
+                        <img src="adhithya.jpeg" alt="Adhithya">
+                    </div>
+                </div>
+
+                <div class="team-info">
+                    <h3>ADHITHYA</h3>
+
+                    <div class="team-role">Founder & CEO</div>
+
+                    <p>
+                        Visionary leader with 5+ years in technology and
+                        business strategy. Passionate about innovation and
+                        driving meaningful digital transformation.
+                    </p>
+
+                    <div class="socials">
+
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/in/adhithya-k-390780292"
+       target="_blank"
+       title="LinkedIn">
+
+        <i class="fab fa-linkedin-in"></i>
+    </a>
+
+    <!-- GitHub -->
+    <a href="https://github.com/adhuporsche-ceo"
+       target="_blank"
+       title="GitHub">
+
+        <i class="fab fa-github"></i>
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/adhi._.ml/"
+       target="_blank"
+       title="Instagram">
+
+        <i class="fab fa-instagram"></i>
+    </a>
+
+    <!-- Email -->
+    <a href="adhicse005@gmail.com"
+       title="Email">
+
+        <i class="fas fa-envelope"></i>
+    </a>
+
+</div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Founder 2 -->
+            <div class="team-card reveal">
+
+                <div class="team-banner">
+                    <div class="bg-glow"></div>
+
+                    <div class="team-avatar">
+                        <img src="vikas.jpg" alt="Vikas">
+                    </div>
+                </div>
+
+                <div class="team-info">
+                    <h3>VIKAS</h3>
+
+                    <div class="team-role">Founder & CEO</div>
+
+                    <p>
+                      Technical architect and cloud infrastructure expert
+                        leading our engi-neering teams with clarity,
+                        excellence, and integrity.
+                    </p>
+
+                    <div class="socials">
+
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/in/vikas-a-969222382/?isSelfProfile=false"
+       target="_blank"
+       title="LinkedIn">
+
+        <i class="fab fa-linkedin-in"></i>
+    </a>
+
+    <!-- GitHub -->
+    <a href="https://github.com/Vikas-ft"
+       target="_blank"
+       title="GitHub">
+
+        <i class="fab fa-github"></i>
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/vikas_ft/"
+       target="_blank"
+       title="Instagram">
+
+        <i class="fab fa-instagram"></i>
+    </a>
+
+    <!-- Email -->
+    <a href="ashovikas@gmail.com"
+       title="Email">
+
+        <i class="fas fa-envelope"></i>
+    </a>
+
+</div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+    <div style="max-width:1200px;margin:0 auto">
+        <div class="centered reveal">
+            <div class="section-tag">Social Proof</div>
+            <h2 class="section-title">Clients Love Advik</h2>
+            <p class="section-sub">Don't take our word for it — here's what our clients say.</p>
+        </div>
+        <div class="test-grid">
+            <div class="test-card reveal">
+                <div class="test-stars">★★★★★</div>
+                <div class="test-quote">"</div>
+                <p>Advik transformed our business operations completely. Their solutions are innovative and their support is outstanding.</p>
+                <div class="test-author">
+                    <div class="test-avatar">RK</div>
+                    <div>
+                        <div class="test-name">Rajesh Kumar</div>
+                        <div class="test-title">CEO, Tech Startup</div>
+                    </div>
+                </div>
+            </div>
+            <div class="test-card reveal">
+                <div class="test-stars">★★★★★</div>
+                <div class="test-quote">"</div>
+                <p>Working with Advik has been a game-changer. Their team understands our needs and delivers results that exceed expectations.</p>
+                <div class="test-author">
+                    <div class="test-avatar">PS</div>
+                    <div>
+                        <div class="test-name">Priya Sharma</div>
+                        <div class="test-title">Enterprise Director</div>
+                    </div>
+                </div>
+            </div>
+            <div class="test-card reveal">
+                <div class="test-stars">★★★★★</div>
+                <div class="test-quote">"</div>
+                <p>The best investment we made for digital transformation. Advik's expertise and professionalism are unmatched in the industry.</p>
+                <div class="test-author">
+                    <div class="test-avatar">AP</div>
+                    <div>
+                        <div class="test-name">Amit Patel</div>
+                        <div class="test-title">Manufacturing Company Owner</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+    <h2>Ready to Transform Your Business?</h2>
+    <p>Join 200+ companies that trust Advik to power their technology needs.</p>
+    <a href="#contact" class="btn btn-white"><i class="fas fa-arrow-right"></i> Let's Talk</a>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <div class="contact-bg"></div>
+    <div class="contact-inner">
+        <!-- Info side -->
+        <div class="contact-info reveal">
+            <div class="section-tag" style="color:var(--accent)">Get In Touch</div>
+            <h2>Let's Build Something Great Together</h2>
+            <p>Have a project in mind? Fill out the form and our team will reach out within 24 hours.</p>
+            <div class="contact-details">
+                <div class="contact-item">
+                    <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="contact-item-text">
+                        <span class="ci-label">Email</span>
+                        <span class="ci-value">adhicse005@gmail.com</span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+                    <div class="contact-item-text">
+                        <span class="ci-label">Phone</span>
+                        <span class="ci-value">+91 8220848631</span>
+                        <span class="ci-value">+91 93604 25265</span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="contact-item-text">
+                        <span class="ci-label">Location</span>
+                        <span class="ci-value">Coimbatore, Tamil Nadu, India</span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon"><i class="fas fa-clock"></i></div>
+                    <div class="contact-item-text">
+                        <span class="ci-label">Response Time</span>
+                        <span class="ci-value">Within 24 hours</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form side -->
+        <div class="contact-form reveal" id="contactFormBox">
+            <div class="form-title">Send Us a Message</div>
+            <div class="form-sub">All fields marked * are required</div>
+
+            <form id="contactForm" novalidate>
+                <div class="form-row">
+                    <div class="form-group" id="fg-name">
+                        <label for="f-name">Full Name *</label>
+                        <input type="text" id="f-name" name="name" placeholder="Your full name">
+                        <span class="field-error">Please enter your name</span>
+                    </div>
+                    <div class="form-group" id="fg-email">
+                        <label for="f-email">Email *</label>
+                        <input type="email" id="f-email" name="email" placeholder="you@example.com">
+                        <span class="field-error">Please enter a valid email</span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group" id="fg-phone">
+                        <label for="f-phone">Phone</label>
+                        <input type="tel" id="f-phone" name="phone" placeholder="+91 00000 00000">
+                    </div>
+                    <div class="form-group" id="fg-company">
+                        <label for="f-company">Company</label>
+                        <input type="text" id="f-company" name="company" placeholder="Your company name">
+                    </div>
+                </div>
+                <div class="form-group" id="fg-service">
+                    <label for="f-service">Service Interested In *</label>
+                    <select id="f-service" name="service">
+                        <option value="">— Select a Service —</option>
+                        <option>Cloud Solutions</option>
+                        <option>Custom Development</option>
+                        <option>Data Analytics</option>
+                        <option>Security & Compliance</option>
+                        <option>Strategic Consulting</option>
+                        <option>Maintenance & Support</option>
+                        <option>Other</option>
+                    </select>
+                    <span class="field-error">Please select a service</span>
+                </div>
+                <div class="form-group" id="fg-message">
+                    <label for="f-message">Message *</label>
+                    <textarea id="f-message" name="message" placeholder="Tell us about your project, goals, or any questions you have..."></textarea>
+                    <span class="field-error">Please enter your message</span>
+                </div>
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span id="btnText"><i class="fas fa-paper-plane"></i> Send Message</span>
+                    <div class="spinner" id="spinner"></div>
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <div class="logo">Advik</div>
+            <p>Leading technology solutions provider delivering innovative and reliable services to businesses worldwide.</p>
+            <div class="footer-socials">
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h5>Company</h5>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#team">Our Team</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h5>Services</h5>
+            <ul>
+                <li><a href="#services">Cloud Solutions</a></li>
+                <li><a href="#services">Custom Dev</a></li>
+                <li><a href="#services">Data Analytics</a></li>
+                <li><a href="#services">Security</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h5>Contact</h5>
+            <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>adhicse005@gmail.com</span></div>
+            <div class="footer-contact-item"><i class="fas fa-phone"></i><span>+91 8220848631</span></div>
+            <div class="footer-contact-item"><i class="fas fa-phone"></i><span>+91 93604 25265</span></div>
+            <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Coimbatore, Tamil Nadu, India</span></div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 Advik. All rights reserved.</p>
+        <p>Designed & Built with <span style="color:#a46bff"></span> by Our Honest Team</p>
+    </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+    <span class="toast-icon" id="toastIcon"></span>
+    <span id="toastMsg"></span>
+</div>
+
+<script>
+    /* ── NAV scroll ── */
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 30);
+    });
+
+    /* ── Hamburger ── */
+    function toggleMenu() {
+        document.getElementById('navLinks').classList.toggle('open');
+    }
+    // Close on link click
+    document.querySelectorAll('.nav-links a').forEach(a => {
+        a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+    });
+
+    /* ── Smooth scroll ── */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+        });
+    });
+
+    /* ── Scroll reveal ── */
+    const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                revealObs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    /* ── Toast helper ── */
+    function showToast(type, message) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastIcon').textContent = type === 'success' ;
+        document.getElementById('toastMsg').textContent = message;
+        toast.className = `toast ${type} show`;
+        setTimeout(() => { toast.classList.remove('show'); }, 5000);
+    }
+
+    /* ── Validation helpers ── */
+    function setError(groupId, hasError) {
+        document.getElementById(groupId).classList.toggle('error', hasError);
+    }
+    function validateEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+    function validateForm() {
+        let valid = true;
+        const name = document.getElementById('f-name').value.trim();
+        const email = document.getElementById('f-email').value.trim();
+        const service = document.getElementById('f-service').value;
+        const message = document.getElementById('f-message').value.trim();
+
+        setError('fg-name', !name);           if (!name) valid = false;
+        setError('fg-email', !validateEmail(email)); if (!validateEmail(email)) valid = false;
+        setError('fg-service', !service);     if (!service) valid = false;
+        setError('fg-message', !message);     if (!message) valid = false;
+
+        return valid;
+    }
+
+    /* ── Clear error on input ── */
+    ['f-name','f-email','f-service','f-message'].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', () => {
+            const fg = el.closest('.form-group');
+            if (fg) fg.classList.remove('error');
+        });
+    });
+
+    /* ── Contact form submission ── */
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzoe8NfVAdHQ4fYfSCThDdEfizS4BOyfyX5S_NlQPWXVmmJ7BDIaTPhyReT43qOaKWM/exec';
+
+    document.getElementById('contactForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        if (!validateForm()) return;
+
+        const btn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const spinner = document.getElementById('spinner');
+
+        // Loading state
+        btn.disabled = true;
+        btnText.style.display = 'none';
+        spinner.style.display = 'block';
+
+        const formData = new FormData();
+        formData.append('name',    document.getElementById('f-name').value.trim());
+        formData.append('email',   document.getElementById('f-email').value.trim());
+        formData.append('phone',   document.getElementById('f-phone').value.trim());
+        formData.append('company', document.getElementById('f-company').value.trim());
+        formData.append('service', document.getElementById('f-service').value);
+        formData.append('message', document.getElementById('f-message').value.trim());
+
+        try {
+            const response = await fetch(SCRIPT_URL, {
+                method: 'POST',
+                body: formData
+            });
+
+            if (response.ok) {
+                showToast('success', ' Message sent! We\'ll be in touch within 24 hours.');
+                document.getElementById('contactForm').reset();
+                // Remove any error states
+                document.querySelectorAll('.form-group').forEach(fg => fg.classList.remove('error'));
+            } else {
+                throw new Error('Server error');
+            }
+        } catch (err) {
+            // Google Apps Script often returns a redirect; treat any response as success if fetch doesn't throw a network error
+            // We use no-cors workaround via a hidden image / fetch with mode no-cors
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData,
+                    mode: 'no-cors'
+                });
+                showToast('success', ' Message sent successfully! We\'ll get back to you soon.');
+                document.getElementById('contactForm').reset();
+                document.querySelectorAll('.form-group').forEach(fg => fg.classList.remove('error'));
+            } catch(e2) {
+                showToast('error', 'Oops! Something went wrong. Please email us directly at adhicse005@gmail.com');
+            }
+        } finally {
+            btn.disabled = false;
+            btnText.style.display = 'flex';
+            spinner.style.display = 'none';
+        }
+    });
+</script>
+</body>
+</html>
+Done
